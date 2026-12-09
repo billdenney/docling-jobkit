@@ -32,6 +32,7 @@ def test_text_content_uses_plain_text_serializer():
         image_mode=ImageRefMode.PLACEHOLDER,
         md_page_break_placeholder="",
         md_compact_tables=False,
+        md_traverse_pictures=False,
         artifacts_dir=Path("artifacts"),
     )
 
@@ -52,6 +53,7 @@ def test_text_artifact_uses_plain_text_serializer(tmp_path: Path):
         image_export_mode=ImageRefMode.PLACEHOLDER,
         md_page_break_placeholder="",
         md_compact_tables=False,
+        md_traverse_pictures=False,
         bundle_resources=False,
     )
 

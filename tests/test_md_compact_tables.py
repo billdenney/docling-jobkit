@@ -67,6 +67,7 @@ def _export_content(md_compact_tables: bool) -> str:
         image_mode=ImageRefMode.PLACEHOLDER,
         md_page_break_placeholder="",
         md_compact_tables=md_compact_tables,
+        md_traverse_pictures=False,
         artifacts_dir=Path("artifacts"),
     )
     assert response.md_content is not None
@@ -103,6 +104,7 @@ def test_markdown_file_honors_compact_tables(tmp_path: Path):
             image_export_mode=ImageRefMode.PLACEHOLDER,
             md_page_break_placeholder="",
             md_compact_tables=compact,
+            md_traverse_pictures=False,
             bundle_resources=False,
         )
         assert len(artifacts) == 1
