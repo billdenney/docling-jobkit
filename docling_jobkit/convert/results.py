@@ -255,6 +255,7 @@ def _export_document_as_content(
     image_mode: ImageRefMode,
     md_page_break_placeholder: str,
     md_compact_tables: bool,
+    md_traverse_pictures: bool,
     artifacts_dir: Path,
 ) -> ExportDocumentResponse:
     document = ExportDocumentResponse(filename=exportable_document.file.name)
@@ -279,6 +280,7 @@ def _export_document_as_content(
                 image_mode=image_mode,
                 page_break_placeholder=md_page_break_placeholder or None,
                 compact_tables=md_compact_tables,
+                traverse_pictures=md_traverse_pictures,
             )
         if export_doctags:
             document.doctags_content = new_doc.export_to_doctags()
@@ -338,6 +340,7 @@ def _export_documents_as_files(
     image_export_mode: ImageRefMode,
     md_page_break_placeholder: str,
     md_compact_tables: bool,
+    md_traverse_pictures: bool,
 ):
     success_count = 0
     failure_count = 0
@@ -356,6 +359,7 @@ def _export_documents_as_files(
             image_export_mode=image_export_mode,
             md_page_break_placeholder=md_page_break_placeholder,
             md_compact_tables=md_compact_tables,
+            md_traverse_pictures=md_traverse_pictures,
             bundle_resources=False,
         ):
             success_count += 1
@@ -421,6 +425,7 @@ def _upload_document_as_presigned_artifact(
     image_export_mode: ImageRefMode,
     md_page_break_placeholder: str,
     md_compact_tables: bool,
+    md_traverse_pictures: bool,
     chunker_manager: Optional["DocumentChunkerManager"] = None,
     chunking_options: Optional[BaseChunkerOptions] = None,
 ) -> DocumentArtifactItem:
@@ -439,6 +444,7 @@ def _upload_document_as_presigned_artifact(
         image_export_mode=image_export_mode,
         md_page_break_placeholder=md_page_break_placeholder,
         md_compact_tables=md_compact_tables,
+        md_traverse_pictures=md_traverse_pictures,
         bundle_resources=True,
     ):
         target_processor.upload_artifact_file(
@@ -547,6 +553,7 @@ def _fan_out_document_to_processors(
     image_export_mode: ImageRefMode,
     md_page_break_placeholder: str,
     md_compact_tables: bool,
+    md_traverse_pictures: bool,
 ) -> None:
     """Materialize one document's exports **once** and route them to every target.
 
@@ -581,6 +588,7 @@ def _fan_out_document_to_processors(
         image_export_mode=image_export_mode,
         md_page_break_placeholder=md_page_break_placeholder,
         md_compact_tables=md_compact_tables,
+        md_traverse_pictures=md_traverse_pictures,
         bundle_resources=True,
     )
     if not artifacts:
@@ -778,6 +786,7 @@ def _process_remote_exportable_results(
     image_export_mode: ImageRefMode,
     md_page_break_placeholder: str,
     md_compact_tables: bool,
+    md_traverse_pictures: bool,
     start_time: float,
     allow_external_plugins: bool,
     chunker_manager: Optional["DocumentChunkerManager"] = None,
@@ -844,6 +853,7 @@ def _process_remote_exportable_results(
                         image_export_mode=image_export_mode,
                         md_page_break_placeholder=md_page_break_placeholder,
                         md_compact_tables=md_compact_tables,
+                        md_traverse_pictures=md_traverse_pictures,
                         chunker_manager=chunker_manager if chunk_active else None,
                         chunking_options=chunking_options if chunk_active else None,
                     )
@@ -920,6 +930,7 @@ def _process_remote_exportable_results(
                     image_export_mode=image_export_mode,
                     md_page_break_placeholder=md_page_break_placeholder,
                     md_compact_tables=md_compact_tables,
+                    md_traverse_pictures=md_traverse_pictures,
                 )
 
             processed_docs, num_succeeded, num_partially_succeeded, num_failed = (
@@ -1042,6 +1053,7 @@ def _process_exportable_results_internal(
             image_export_mode=conversion_options.image_export_mode,
             md_page_break_placeholder=conversion_options.md_page_break_placeholder,
             md_compact_tables=conversion_options.md_compact_tables,
+            md_traverse_pictures=conversion_options.md_traverse_pictures,
             start_time=start_time,
             allow_external_plugins=allow_external_plugins,
             chunker_manager=chunker_manager,
@@ -1088,6 +1100,7 @@ def _process_exportable_results_internal(
             image_mode=conversion_options.image_export_mode,
             md_page_break_placeholder=conversion_options.md_page_break_placeholder,
             md_compact_tables=conversion_options.md_compact_tables,
+            md_traverse_pictures=conversion_options.md_traverse_pictures,
             artifacts_dir=work_dir / "artifacts",
         )
         if chunks_in_formats:
@@ -1119,6 +1132,7 @@ def _process_exportable_results_internal(
             image_export_mode=conversion_options.image_export_mode,
             md_page_break_placeholder=conversion_options.md_page_break_placeholder,
             md_compact_tables=conversion_options.md_compact_tables,
+            md_traverse_pictures=conversion_options.md_traverse_pictures,
         )
 
         # 5b: write {stem}.chunks.jsonl into output_dir before archiving so

@@ -100,6 +100,7 @@ def test_json_file_export_is_projected(tmp_path: Path) -> None:
         image_export_mode=ImageRefMode.PLACEHOLDER,
         md_page_break_placeholder="",
         md_compact_tables=False,
+        md_traverse_pictures=False,
         bundle_resources=False,
     )
 
